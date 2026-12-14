@@ -1,0 +1,31 @@
+# Copy to wrangler.toml and fill in. wrangler.toml is never uploaded to GitHub (it is listed in .gitignore).
+
+# Worker name. Its address will be https://<name>.<your-subdomain>.workers.dev
+name = ""
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+# Cloudflare account ID (Dashboard > Workers & Pages > Account ID on the right)
+account_id = ""
+workers_dev = true
+
+# Every 5 minutes: check for replies sent from email (backup; the Google server speeds this up to seconds)
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Key-value storage. Create it with: npx wrangler kv namespace create AGENT_KV  and copy the id here
+[[kv_namespaces]]
+binding = "AGENT_KV"
+id = ""
+
+# Workers AI, used to transcribe voice messages (Whisper). Free up to the daily allowance
+[ai]
+binding = "AI"
+
+# Send queue (Durable Object, free with the SQLite backend)
+[[durable_objects.bindings]]
+name = "OUTBOX"
+class_name = "Outbox"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Outbox"]

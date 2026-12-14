@@ -1,0 +1,33 @@
+# Worker secrets. In production, set each one with:  npx wrangler secret put <NAME>
+# (For local testing you can copy this file to .dev.vars, which is also never uploaded to GitHub)
+
+# ---------- General ----------
+# Gmail address that receives the messages (and from which replies are sent)
+ME_EMAIL=
+# Name shown as the sender of your own messages inside the thread
+ME_NAME=
+# Admin key: a long random string. Required for the admin addresses (?key=...)
+ADMIN_KEY=
+# Secret shared with the Google server (same value as LINK_KEY there): a long random string
+LINK_KEY=
+
+# ---------- Google (Gmail and Drive) ----------
+# From Google Cloud Console > Credentials > OAuth client ID of type Web application,
+# with Authorized redirect URI:  https://<worker address>/oauth/callback
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Optional: if empty, it is saved to KV automatically after approval at /oauth/start?key=ADMIN_KEY
+GOOGLE_REFRESH_TOKEN=
+
+# ---------- Meta WhatsApp Cloud API (optional, only when using the official connection) ----------
+# Permanent System User access token (Business Settings > System users > Generate token,
+# permissions whatsapp_business_messaging and whatsapp_business_management)
+WA_TOKEN=
+# Phone Number ID, from WhatsApp > API Setup in the Meta app
+WA_PHONE_ID=
+# WhatsApp Business Account ID, from the same screen (for reference; the code does not use it directly)
+WA_BUSINESS_ACCOUNT_ID=
+# A string you choose, also entered in the webhook configuration at Meta
+WA_VERIFY_TOKEN=
+# App Secret, from App settings > Basic. Used to verify that webhook requests really come from Meta
+WA_APP_SECRET=

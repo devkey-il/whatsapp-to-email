@@ -1,0 +1,11 @@
+# Real settings and secrets
+.env
+.dev.vars
+wrangler.toml
+# WhatsApp login and state
+auth/
+data/
+usage.json
+sent-ids.json
+node_modules/
+.wrangler/

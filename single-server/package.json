@@ -1,0 +1,18 @@
+{
+  "name": "whatsapp-to-email",
+  "version": "1.0.0",
+  "description": "WhatsApp to Gmail and back: incoming messages as email threads per contact, replies by email are sent on WhatsApp. Runs on one small server.",
+  "type": "module",
+  "main": "index.mjs",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "start": "node --env-file=.env index.mjs",
+    "get-token": "node --env-file=.env get-token.mjs"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.1.0",
+    "pino": "^9",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT"
+}

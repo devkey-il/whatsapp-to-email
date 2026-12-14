@@ -1,0 +1,15 @@
+{
+  "name": "whatsapp-to-email-google-server",
+  "version": "1.0.0",
+  "description": "WhatsApp linked device (Baileys) that forwards messages to the Cloudflare Worker and uploads media to Google Drive.",
+  "type": "module",
+  "main": "index.mjs",
+  "engines": { "node": ">=20.6" },
+  "scripts": { "start": "node --env-file=.env index.mjs" },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.1.0",
+    "pino": "^9",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT"
+}

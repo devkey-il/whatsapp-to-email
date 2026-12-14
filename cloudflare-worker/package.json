@@ -1,0 +1,9 @@
+{
+  "name": "whatsapp-to-email-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker: WhatsApp messages to Gmail threads, voice transcription, replies by email back to WhatsApp.",
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy", "tail": "wrangler tail" },
+  "devDependencies": { "wrangler": "^4" },
+  "license": "MIT"
+}

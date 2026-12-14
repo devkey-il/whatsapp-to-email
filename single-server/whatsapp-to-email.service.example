@@ -1,0 +1,15 @@
+# שירות systemd לדוגמה (לינוקס). להעתיק ל-/etc/systemd/system/whatsapp-to-email.service
+# ולשנות את WorkingDirectory לתיקייה שבה נמצא הפרויקט.
+[Unit]
+Description=WhatsApp to Email
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/whatsapp-to-email
+ExecStart=/usr/bin/node --env-file=.env --max-old-space-size=450 index.mjs
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
